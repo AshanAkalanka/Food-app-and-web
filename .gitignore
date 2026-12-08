@@ -1,0 +1,164 @@
+# =============================================================================
+# MORNING MUG - ROOT GITIGNORE
+# =============================================================================
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 1. IMAGES & UPLOADS
+# Only version static design assets in assets/ and public/ folders.
+# Exclude dynamic user/admin uploads, runtime image folders, and stray images.
+# ─────────────────────────────────────────────────────────────────────────────
+# Backend dynamic user/admin uploads (preserve directory structure via .gitkeep)
+backend/wwwroot/uploads/*
+!backend/wwwroot/uploads/.gitkeep
+!backend/wwwroot/uploads/profiles/
+backend/wwwroot/uploads/profiles/*
+!backend/wwwroot/uploads/profiles/.gitkeep
+
+# Exclude dynamic media folders
+temp_images/
+test_images/
+
+# Ignore loose/stray image files anywhere outside assets/ and public/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.ico
+*.bmp
+*.tiff
+*.avif
+
+# Whitelist all design assets & public directories across frontend and mobile
+!**/assets/**
+!**/public/**
+!mobile/assets/**
+!mobile/assets/images/**
+!frontend/src/assets/**
+!frontend/public/**
+
+# Explicitly exclude coffee.png everywhere
+coffee.png
+**/coffee.png
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 2. DEPENDENCIES & PACKAGE MANAGERS
+# ─────────────────────────────────────────────────────────────────────────────
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 3. FRONTEND (Vite / React)
+# ─────────────────────────────────────────────────────────────────────────────
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/.eslintcache
+frontend/coverage/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 4. MOBILE (Expo / React Native)
+# ─────────────────────────────────────────────────────────────────────────────
+mobile/.expo/
+mobile/.expo-shared/
+mobile/dist/
+mobile/web-build/
+mobile/build/
+mobile/.eslintcache
+mobile/expo-env.d.ts
+*.tsbuildinfo
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/build/
+mobile/ios/build/
+*.jks
+*.keystore
+*.mobileprovision
+*.p8
+*.p12
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 5. BACKEND (ASP.NET Core / C# / .NET)
+# ─────────────────────────────────────────────────────────────────────────────
+backend/bin/
+backend/obj/
+backend/publish/
+backend/TestResults/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 6. LOCAL ENVIRONMENT & SECRETS
+# ─────────────────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+!.env.sample
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+backend/appsettings.Local.json
+backend/appsettings.*.Local.json
+backend/appsettings.Production.json
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 7. DATABASE & LOCAL DOCKER ARTIFACTS
+# ─────────────────────────────────────────────────────────────────────────────
+postgres-data/
+postgres_data/
+pgdata/
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 8. LOGS & TEMPORARY FILES
+# ─────────────────────────────────────────────────────────────────────────────
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.pid
+logs/
+temp/
+tmp/
+.cache/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 9. IDE & OPERATING SYSTEM ARTIFACTS
+# ─────────────────────────────────────────────────────────────────────────────
+.idea/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 10. PRIVATE CERTIFICATES & CREDENTIALS
+# ─────────────────────────────────────────────────────────────────────────────
+*.pfx
+*.pem
+*.key
+credentials.json

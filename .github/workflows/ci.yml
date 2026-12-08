@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  backend:
+    name: Backend (.NET 8 Build)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore backend/backend.csproj
+
+      - name: Build backend
+        run: dotnet build backend/backend.csproj --no-restore --configuration Release
+
+  frontend:
+    name: Frontend (React + Vite Build)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Ensure placeholder for gitignored coffee.png during CI build
+        run: |
+          if [ ! -f frontend/src/assets/coffee.png ]; then
+            node -e "const fs=require('fs');fs.writeFileSync('frontend/src/assets/coffee.png',Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64'));"
+          fi
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+      - name: Lint frontend
+        working-directory: frontend
+        continue-on-error: true
+        run: npm run lint
+
+  mobile:
+    name: Mobile (Expo Typecheck & Config)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: TypeScript check
+        working-directory: mobile
+        run: npx tsc --noEmit
+
+      - name: Validate Expo configuration
+        working-directory: mobile
+        run: npx expo config --type public > /dev/null
+
+      - name: Lint mobile
+        working-directory: mobile
+        continue-on-error: true
+        run: npm run lint
